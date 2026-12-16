@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review extracted details · Electricity Bill Extractor</title>
+    <style>
+        :root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033; background: #f3f6fb; }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+        main { width: min(100%, 760px); padding: clamp(24px, 6vw, 44px); background: white; border: 1px solid #e1e7f0; border-radius: 22px; box-shadow: 0 18px 50px #19345a12; }
+        h1 { margin: 0 0 8px; letter-spacing: -.03em; }
+        p { color: #596579; line-height: 1.6; }
+        .notice { margin: 20px 0; padding: 15px 17px; border-radius: 12px; background: #fff8df; color: #725300; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        label { display: block; margin-bottom: 7px; font-size: .9rem; font-weight: 650; }
+        input { width: 100%; padding: 12px 13px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; color: #172033; }
+        input:focus { outline: 3px solid #16834b2b; border-color: #16834b; }
+        .field-error { min-height: 1.25rem; margin: 5px 0 0; color: #b42318; font-size: .83rem; }
+        .actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; }
+        button { padding: 13px 20px; border: 0; border-radius: 11px; background: #16834b; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+        a { color: #16794a; font-weight: 600; }
+        .usage { margin-top: 24px; padding-top: 18px; border-top: 1px solid #e7edf4; color: #6b778a; font-size: .83rem; }
+        @media (max-width: 560px) { .grid { grid-template-columns: 1fr; gap: 8px; } .actions { align-items: stretch; flex-direction: column-reverse; } button { width: 100%; } }
+    </style>
+</head>
+<body>
+<main>
+    <h1 th:text="${extraction != null ? 'Review the extracted details' : 'Enter the bill details'}">Review the extracted details</h1>
+    <p th:if="${extraction != null}">These are AI suggestions, not verified facts. Check every field against the bill and correct anything that is missing or wrong.</p>
+    <p th:if="${extraction == null}">Read the values from the bill and enter them below. No AI extraction was performed.</p>
+    <div class="notice" role="status" th:if="${extraction != null}">The original bill is not retained. If a value is uncertain, verify it from your bill before submitting.</div>
+    <div class="notice" role="status" th:if="${extraction == null}">Manual entry mode: the values are saved only after you confirm them.</div>
+
+    <form method="post" th:action="@{/bills/submit}" th:object="${bill}">
+        <div class="grid">
+            <div>
+                <label for="fullName">Full name</label>
+                <input id="fullName" type="text" th:field="*{fullName}" autocomplete="name" maxlength="160" required>
+                <p class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></p>
+            </div>
+            <div>
+                <label for="supplyNumber">Supply number</label>
+                <input id="supplyNumber" type="text" th:field="*{supplyNumber}" maxlength="64" required>
+                <p class="field-error" th:if="${#fields.hasErrors('supplyNumber')}" th:errors="*{supplyNumber}"></p>
+            </div>
+            <div>
+                <label for="address">Street and house number</label>
+                <input id="address" type="text" th:field="*{address}" autocomplete="street-address" maxlength="240" required>
+                <p class="field-error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></p>
+            </div>
+            <div>
+                <label for="postalCode">Postal code</label>
+                <input id="postalCode" type="text" th:field="*{postalCode}" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required>
+                <p class="field-error" th:if="${#fields.hasErrors('postalCode')}" th:errors="*{postalCode}"></p>
+            </div>
+            <div>
+                <label for="cityArea">City / area</label>
+                <input id="cityArea" type="text" th:field="*{cityArea}" autocomplete="address-level2" maxlength="120" required>
+                <p class="field-error" th:if="${#fields.hasErrors('cityArea')}" th:errors="*{cityArea}"></p>
+            </div>
+        </div>
+        <div class="actions">
+            <a th:href="@{/}">Start over</a>
+            <button type="submit" th:text="${extraction != null ? 'Confirm and save' : 'Save entered details'}">Confirm and save</button>
+        </div>
+    </form>
+
+    <section class="usage" th:if="${extraction != null}" aria-label="AI request details">
+        <strong>Extraction details</strong><br>
+        Model: <span th:text="${extraction.model}"></span> ·
+        Response: <span th:text="${extraction.responseTimeMs}"></span> ms ·
+        Tokens: <span th:text="${extraction.inputTokens}"></span> in / <span th:text="${extraction.outputTokens}"></span> out ·
+        Estimated API cost: €<span th:text="${extraction.estimatedCostEur}"></span>
+    </section>
+</main>
+</body>
+</html>

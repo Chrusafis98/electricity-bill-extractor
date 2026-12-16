@@ -1,0 +1,13 @@
+gr\ascension\model\ElectricityBill.class
+gr\ascension\dto\BillSubmissionRequest.class
+gr\ascension\controller\BillController.class
+gr\ascension\config\OpenAIConfig.class
+gr\ascension\service\BillExtractionService.class
+gr\ascension\service\BillProcessingException.class
+gr\ascension\validation\BillValidator.class
+gr\ascension\service\OpenAIService$1.class
+gr\ascension\service\OpenAIService.class
+gr\ascension\dto\BillExtractionResponse.class
+gr\ascension\controller\HomeController.class
+gr\ascension\electricity_bill_extractor\ElectricityBillExtractorApplication.class
+gr\ascension\repository\ElectricityBillRepository.class

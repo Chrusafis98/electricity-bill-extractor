@@ -1,0 +1,12 @@
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\config\OpenAIConfig.java
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\controller\BillController.java
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\controller\HomeController.java
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\dto\BillExtractionResponse.java
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\dto\BillSubmissionRequest.java
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\electricity_bill_extractor\ElectricityBillExtractorApplication.java
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\model\ElectricityBill.java
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\repository\ElectricityBillRepository.java
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\service\BillExtractionService.java
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\service\BillProcessingException.java
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\service\OpenAIService.java
+C:\SpringBoot\electricity-bill-extractor\src\main\java\gr\ascension\validation\BillValidator.java

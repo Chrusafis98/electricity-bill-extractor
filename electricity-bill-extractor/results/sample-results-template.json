@@ -1,0 +1,64 @@
+{
+  "reportStatus": "pending-sample-bills-and-live-api-runs",
+  "note": "These are deliberately null placeholders, not extracted results. Replace them only after processing the provided sample bills with a configured API key.",
+  "currency": "EUR",
+  "pricingAssumptions": {
+    "model": "gpt-6-luna",
+    "inputUsdPerMillionTokens": 0.1,
+    "outputUsdPerMillionTokens": 0.5,
+    "usdToEur": 0.92,
+    "costFormula": "((inputTokens * inputUsdPerMillionTokens + outputTokens * outputUsdPerMillionTokens) / 1000000) * usdToEur",
+    "pricingSource": "https://developers.openai.com/api/docs/pricing",
+    "pricingCheckedAt": "2026-12-15"
+  },
+  "bills": [
+    {
+      "billId": "sample-1",
+      "provider": null,
+      "fields": {
+        "fullName": null,
+        "address": null,
+        "postalCode": null,
+        "cityArea": null,
+        "supplyNumber": null
+      },
+      "responseTimeMs": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "estimatedCostEur": null,
+      "humanVerified": false
+    },
+    {
+      "billId": "sample-2",
+      "provider": null,
+      "fields": {
+        "fullName": null,
+        "address": null,
+        "postalCode": null,
+        "cityArea": null,
+        "supplyNumber": null
+      },
+      "responseTimeMs": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "estimatedCostEur": null,
+      "humanVerified": false
+    },
+    {
+      "billId": "sample-3",
+      "provider": null,
+      "fields": {
+        "fullName": null,
+        "address": null,
+        "postalCode": null,
+        "cityArea": null,
+        "supplyNumber": null
+      },
+      "responseTimeMs": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "estimatedCostEur": null,
+      "humanVerified": false
+    }
+  ]
+}

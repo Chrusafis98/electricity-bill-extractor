@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Electricity Bill Extractor</title>
+	<style>
+		:root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033; background: #f3f6fb; }
+		* { box-sizing: border-box; }
+		body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+		main { width: min(100%, 680px); padding: clamp(24px, 6vw, 48px); background: white; border: 1px solid #e1e7f0; border-radius: 22px; box-shadow: 0 18px 50px #19345a12; }
+		.brand { display: flex; align-items: center; gap: 12px; color: #16794a; font-weight: 700; }
+		.icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: #e7f5ed; font-size: 1.35rem; }
+		h1 { margin: 28px 0 8px; font-size: clamp(1.8rem, 5vw, 2.4rem); letter-spacing: -.035em; }
+		p { color: #596579; line-height: 1.65; }
+		.drop { margin: 26px 0 18px; padding: 28px 20px; border: 1.5px dashed #b9c9d8; border-radius: 16px; text-align: center; background: #fafcff; }
+		.drop input { display: block; width: min(100%, 340px); margin: 18px auto 0; }
+		.hint { margin: 10px 0 0; color: #6b778a; font-size: .88rem; }
+		button { width: 100%; padding: 14px 18px; border: 0; border-radius: 12px; background: #16834b; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+		button:disabled { opacity: .65; cursor: wait; }
+		.alert { margin: 18px 0; padding: 14px 16px; border-radius: 12px; background: #fff1ef; color: #9c2d20; }
+		.privacy { margin-top: 18px; font-size: .84rem; }
+		a { color: #16794a; }
+		.manual-link { display: block; margin-top: 18px; text-align: center; font-weight: 650; }
+	</style>
+</head>
+<body>
+<main>
+	<div class="brand"><div class="icon" aria-hidden="true">⚡</div><span>Electricity Bill Extractor</span></div>
+	<h1>Start with your bill</h1>
+	<p>Upload an electricity bill from any Greek provider. The AI will suggest the connection details, then you can review and correct them before saving.</p>
+	<p class="hint">Use a local Ollama vision model for free extraction, an OpenAI API key, or enter details manually.</p>
+
+	<div class="alert" role="alert" th:if="${error != null}" th:text="${error}"></div>
+
+	<form id="upload-form" method="post" enctype="multipart/form-data" th:action="@{/bills/extract}">
+		<div class="drop">
+			<label for="file"><strong>Choose a bill to extract</strong></label>
+			<input id="file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+			<p class="hint" id="file-name">PDF, JPG, or PNG · maximum 20 MB</p>
+		</div>
+		<button id="submit-button" type="submit">Extract bill details</button>
+	</form>
+	<a class="manual-link" th:href="@{/bills/manual}">Enter the bill details manually instead</a>
+	<p class="privacy">The bill is sent to the configured AI provider for extraction. This demo does not keep the uploaded file after processing; only details you submit are saved.</p>
+</main>
+<script>
+	const fileInput = document.getElementById('file');
+	fileInput.addEventListener('change', () => {
+		document.getElementById('file-name').textContent = fileInput.files.length
+			? fileInput.files[0].name
+			: 'PDF, JPG, or PNG · maximum 20 MB';
+	});
+	document.getElementById('upload-form').addEventListener('submit', () => {
+		const button = document.getElementById('submit-button');
+		button.disabled = true;
+		button.textContent = 'Reading your bill…';
+	});
+</script>
+</body>
+</html>
